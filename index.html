@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador JSON Bidireccional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Simulador JSON Bidireccional</h1>
+            <p>Cliente ⇄ Servidor</p>
+        </header>
+
+        <div class="editor">
+            <h3>Editar:</h3>
+            <div class="edit-controls">
+                <div>
+                    <label>Seleccionar propiedad:</label>
+                    <select id="json-path">
+                        {/* Se llena automáticamente */}
+                    </select>
+                </div>
+                <div>
+                    <label>Valor actual:</label>
+                    <input type="text" id="current-value" readonly>
+                </div>
+                <div>
+                    <label>Cambiar a:</label>
+                    <div class="edit-options">
+                        <input type="text" id="new-key" placeholder="Nueva clave ">
+                        <span>o</span>
+                        <input type="text" id="new-value" placeholder="Nuevo valor ">
+                    </div>
+                </div>
+                <button id="apply-btn">Aplicar</button>
+            </div>
+            
+            <div class="com-buttons">
+                <button id="send-btn" class="btn-com send">
+                    Cliente → Servidor
+                </button>
+                <button id="receive-btn" class="btn-com receive">
+                    Servidor → Cliente
+                </button>
+            </div>
+        </div>
+
+        <div class="panels">
+            <div class="panel client-panel">
+                <h2>CLIENTE</h2>
+                <div class="json-box" id="client-box"></div>
+            </div>
+            
+            <div class="panel server-panel">
+                <h2>SERVIDOR</h2>
+                <div class="json-box" id="server-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
